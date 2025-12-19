@@ -1,0 +1,53 @@
+
+
+/* Shared dashboard styles */
+.view { display:none; }
+.view.active { display:block; }
+/* simple layout helpers */
+.sidebar-brand { font-weight:700; font-size:1.05rem; }
+/* keep small visual spacing consistent with template */
+.container-section { padding: 1rem 0; }
+
+/* Full-page background image (ovelana) */
+body {
+	background-image: url("../img/backgrounds/ovelana.webp");
+	background-size: cover;
+	background-position: center center;
+	background-repeat: no-repeat;
+	background-attachment: fixed;
+	min-height: 100vh;
+}
+
+/* Subtle overlay to improve contrast (apply by adding .page-bg-overlay to a wrapper if needed) */
+.page-bg-overlay::before {
+	content: "";
+	position: fixed;
+	inset: 0;
+	background: rgba(255,255,255,0.06);
+	pointer-events: none;
+	z-index: 1;
+}
+
+/* Ensure main layout sits above overlay/background */
+.layout-wrapper, .layout-container, .layout-page, .content-wrapper {
+	position: relative; z-index: 2;
+}
+
+
+.layout-menu .menu-inner .menu-item .menu-icon,
+.layout-menu .menu-inner .menu-item .text-truncate {
+	color: rgba(12, 84, 12, 0.979) !important;
+}
+
+/* Active menu highlight slightly tinted but translucent */
+.menu-item.active > .menu-link,
+.menu-link.active {
+	background-color: rgba(166, 176, 169, 0) !important;
+}
+
+/* Footer slight translucency */
+.content-footer.footer.bg-footer-theme {
+	background-color: #ffffff00 !important;
+}
+
+/* If you want stronger background visibility, lower the alpha above (e.g., 0.8 or 0.7) */

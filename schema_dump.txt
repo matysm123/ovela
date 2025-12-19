@@ -1,0 +1,45 @@
+Table: attendance
+  id (varchar(30))
+  student_id (varchar(20))
+  date (date)
+  status (enum('Present','Late','Absent'))
+  arrival_time (time)
+
+Table: classes
+  id (varchar(20))
+  school_id (varchar(20))
+  name (varchar(50))
+  level (varchar(50))
+
+Table: schools
+  id (varchar(20))
+  name (varchar(100))
+  address (text)
+  type (enum('Maternelle','Primaire','Collège'))
+
+Table: students
+  id (varchar(20))
+  class_id (varchar(20))
+  first_name (varchar(50))
+  last_name (varchar(50))
+  gender (enum('male','female','other','unknown'))
+  birth_date (date)
+  school_level (varchar(50))
+  email (varchar(100))
+  password (varchar(255))
+
+Table: teachers
+  id (varchar(20))
+  school_id (varchar(20))
+  first_name (varchar(50))
+  last_name (varchar(50))
+  email (varchar(100))
+
+Table: users
+  id (int(11))
+  username (varchar(50))
+  email (varchar(100))
+  password (varchar(255))
+  role (enum('admin','teacher','parent'))
+  created_at (timestamp)
+
